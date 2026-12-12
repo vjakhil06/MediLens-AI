@@ -65,3 +65,23 @@ The dataset represents a specific population and has known limitations. Model pe
 ## License
 
 The repository includes an MIT license for project code. Dataset terms remain governed by their respective sources.
+
+
+## Baseline tabular model
+
+After running the EDA notebook (which creates `data/diabetes_raw.csv`), train two baseline classifiers:
+
+```bash
+python -m pip install -r requirements.txt
+python -m src.train_tabular
+```
+
+You can specify paths with `--data`, `--output-dir`, and `--reports-dir`. The script uses a stratified holdout split and scikit-learn Pipelines so median imputation and scaling are fitted on training data only. It compares Logistic Regression and Random Forest and reports accuracy, precision, recall, F1, ROC-AUC, confusion matrices, and classification reports. The selected baseline is saved to `models/best_tabular_model.joblib`; metrics are written to `reports/tabular_baseline_metrics.json`.
+
+Run unit tests with:
+
+```bash
+pytest -q
+```
+
+The model selection is a development benchmark on a small, limited dataset. Selecting the higher test ROC-AUC is not a substitute for cross-validation, external validation, fairness analysis, calibration, or clinical evaluation.
