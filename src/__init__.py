@@ -1,0 +1,1 @@
+"""MediLens AI educational prototype."""
