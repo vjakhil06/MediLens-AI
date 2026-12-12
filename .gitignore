@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# MediLens generated data and model artefacts
+data/*.csv
+data/chest_xray/
+models/*.joblib
+models/*.keras
+models/*.h5
+reports/*.json
+reports/*.png
+.streamlit/secrets.toml
